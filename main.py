@@ -87,10 +87,10 @@ def restore_session():
 
 # don't forget to add trials shuffling
 if __name__ == '__main__':
+    pygame.init()
     restore = False # True if you'd like to switch to restore modus
     if restore:
         key, group, exp, trials_iter = restore_session()
-    pygame.init()
     if restore == False:
         display = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         clock = pygame.time.Clock()
