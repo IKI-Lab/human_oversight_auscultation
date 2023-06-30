@@ -8,7 +8,7 @@ import random
 global_path = PATH + "files/"
 path_trials = PATH + "trials.csv"
 trials = pd.read_csv(path_trials, sep=";")
-seqs = pd.read_csv(PATH + "proba_matrix.csv", sep=",", index_col=0)
+seqs = pd.read_csv(PATH + "matrix.csv", sep=",", index_col=0)
 
 
 # 40 trials + test, 48 probanden
