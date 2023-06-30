@@ -1,0 +1,473 @@
+import pygame
+from moviepy.editor import *
+import Tools
+from Tools import display_width, display_height, display_w_center, display_h_center, \
+    margin_w, margin_h, black, white, red, green, blue, m_size, s_size, l_size, hb, wb
+import ptext
+import os, pandas as pd
+
+PATH = os.path.dirname(os.path.abspath("exp1")) + "/"
+pygame.init()
+stimuli_path = PATH + "stimuli/"
+names = pd.read_csv(PATH + "namen.csv", sep=";")
+
+class Experiment:
+    def __init__(self, display, clock, trials, data, group):
+        self.trials = trials
+        self.data = data
+        self.display = display
+        self.group = group
+        self.clock = clock
+
+    def welcome(self):
+        instructions = "Herzlich Willkommen zu diesem Experiment zur digitalen Auskultation!\n\n" \
+                       "Im Folgenden werden Sie verschiedene Fragebögen und Aufgaben erhalten.\n\n" \
+                       "Die Instruktionen erhalten Sie alle hier am Computer.\n\n" \
+                       "Bei Fragen wenden Sie sich bitte an die Versuchsleitung."
+
+        Tools.screen_with_text(self.display, instructions, (margin_w, display_h_center-margin_h), s_size, self.clock)
+
+    def instruct(self):
+        with open('txt/instructions_intro') as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        split = instructions.split('\n\n\n', 4)
+        title1 = split[0]
+        title2 = split[2]
+        text1 = split[1]
+        text2 = split[3]
+        Tools.screen_with_text(self.display, text1, (margin_w, margin_h*1.3), s_size,
+                               self.clock, title=title1)
+        Tools.screen_with_text(self.display, text2, (margin_w, margin_h * 1.3), s_size,
+                               self.clock, title=title2)
+
+    def instruct2(self):
+        with open('txt/instructions_spectr') as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        split = instructions.split('\n', 1)
+        title = split[0]
+        text = split[1]
+        Tools.screen_with_text(self.display, text, (margin_w, margin_h*1.3), s_size/1.5,
+                               self.clock, title=title, image="txt/example.png")
+
+
+    def group_instruct(self, mode=""):
+        if mode=="C":
+            source = 'txt/instruct_c'
+        else:
+            source = 'txt/instruct_p'
+        with open(source) as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        split = instructions.split('\n\n\n', 3)
+        title2 = split[1]
+        text1 = split[0]
+        text2 = split[2]
+        Tools.screen_with_text(self.display, text1, (margin_w, margin_h * 1.3), s_size,
+                               self.clock)
+        Tools.screen_with_text(self.display, text2, (margin_w, margin_h * 1.3), s_size,
+                               self.clock, title=title2)
+
+    def probe(self):
+        path = "probe_a"
+        with open('txt/'+path) as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        split = instructions.split('\n', 1)
+        title = split[0]
+        text = split[1]
+        Tools.screen_with_text(self.display, text, (margin_w, margin_h),
+                               s_size, self.clock, title=title)
+
+    def probe_end(self):
+        text="Wollen Sie den Probedurchlauf erneut starten?"
+        intro=True
+        clf_buttons=None
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if clf_buttons != None:
+                        ind = clf_buttons.catch_click_group(mouse, xs)
+                        if ind != -1:
+                            return ind
+            self.display.fill(white)
+            ptext.draw(text, (display_w_center - wb, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
+                       width=display_width - margin_w * 1.5, color=black)
+            labels = ['Erneut üben' , 'Experiment starten']
+            clf_buttons = Tools.Button(hb, wb*1.3, display_w_center / 2 - wb/2.5, display_h_center + margin_h, "Arial", s_size)
+            xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [blue, blue])
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def repeat(self, text):
+        intro=True
+        clf_buttons=None
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN or event.type == pygame.MOUSEBUTTONUP):
+                    mouse = pygame.mouse.get_pos()
+                    if clf_buttons != None:
+                        ind = clf_buttons.catch_click_group(mouse, xs)
+                        if ind != -1:
+                            pygame.event.clear()
+                            return ind
+            self.display.fill(white)
+            ptext.draw(text, (display_w_center/1.8, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
+                       width=display_width - margin_w * 1.5, color=black)
+            labels = ["Ja", "Nein"]
+            clf_buttons = Tools.Button(hb, wb, display_w_center / 2, display_h_center + margin_h, "Arial", s_size)
+            xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [blue, blue])
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def exp_start(self):
+        with open('txt/post_example_instructions') as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 2.5), s_size , self.clock)
+
+
+    def vignette(self, trial):
+        vignette = "Die folgende Aufnahme kommt von:\n\n"
+        vignette += trial[1]
+        Tools.screen_with_text(self.display, vignette, (margin_w, display_h_center-margin_h), s_size, self.clock)
+
+
+    def play_record(self, trial):
+        record = pygame.mixer.Sound(stimuli_path + "audio/" + trial[2])
+        intro = True
+        play_button = None
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if play_button != None:
+                        if play_button.catch_click(mouse, True):
+                            len_rec = int(record.get_length())
+                            pygame.mixer.Sound.play(record)
+                            pygame.mixer.music.stop()
+                            # wait for x secs till audio stops
+                            pygame.time.delay(len_rec * 1100)
+                            intro = False
+            self.display.fill(white)
+            Tools.blit_one_line_at_center("Um die Aufnahme abzuspielen, klicken Sie auf 'PLAY':", m_size,
+                                          display_h_center - margin_h)
+            play_button = Tools.Button(hb, wb, display_w_center - (wb / 2), display_h_center + hb, "Arial", m_size)
+            play_button.draw_button(self.display, "PLAY", white, red)
+
+            pygame.display.update()
+            self.clock.tick(60)
+
+    # displays screen with the sentence "Klassifizieren Sie bitte die Aufnahme" & two buttons "Auffällig" und "Unauffällig".
+    # outputs 1 for Auffällig or 0 for Unauffällig as well as the reaction time
+    def classify(self):
+        pygame.time.delay(150)
+        pygame.mouse.set_pos((display_w_center, display_h_center))
+        start = pygame.time.get_ticks()
+        clf_buttons = None
+        intro = True
+        pygame.event.clear()
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if clf_buttons != None:
+                        ind = clf_buttons.catch_click_group(mouse, xs)
+                        if ind != -1:
+                            time = (pygame.time.get_ticks() - start) / 1000
+                            pygame.event.clear()
+                            pygame.time.delay(50)
+                            return ind, time
+            self.display.fill(white)
+            Tools.blit_one_line_at_center("Klassifizieren Sie bitte die Aufnahme:", m_size, display_h_center - margin_h)
+            labels = ["Unauffällig", "Auffällig"]
+            clf_buttons = Tools.Button(hb, wb, display_w_center / 2, display_h_center + margin_h, "Arial", s_size)
+            xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [green, red])
+
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def measure_confidence(self):
+        pygame.time.delay(100)
+        intro = True
+        xs = None
+        pygame.mouse.set_pos((display_w_center, display_height - 2*margin_h))
+        pygame.event.clear()
+        while intro:
+            for event in pygame.event.get():
+                if (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if xs != None:
+                        result = Tools.scale_buttons(xs, mouse)
+                        if result != None:
+                            return result
+
+            self.display.fill(white)
+            text = "Wie sicher sind Sie sich in Hinblick auf den festgelegten Befund?"
+            Tools.blit_one_line_at_center(text, m_size, display_h_center - 3 * margin_h, x=-2*margin_w)
+            scale_text = ["Gar nicht sicher - ich rate", "Nicht sehr sicher", "Einigermaßen sicher", "Ziemlich sicher",
+                          "Vollkommen sicher"]
+            xs = Tools.blit_scale(self.display, scale_text)
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def measure_trust(self):
+        pygame.time.delay(100)
+        intro = True
+        xs = None
+        pygame.mouse.set_pos((display_w_center, display_height - 2*margin_h))
+        pygame.event.clear()
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if xs != None:
+                        result = Tools.scale_buttons(xs, mouse)
+                        if result != None:
+                            return result
+
+            self.display.fill(white)
+            text = "Ich vertraue dem System."
+            Tools.blit_one_line_at_center(text, m_size, display_h_center - 3*margin_h)
+            scale_text = ["Stimme gar nicht zu", "Stimme eher nicht zu", "Neutral", "Stimme eher zu",
+                          "Stimme vollkommen zu"]
+            xs = Tools.blit_scale(self.display, scale_text)
+
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def measure_usefullness(self):
+        pygame.time.delay(100)
+        intro = True
+        xs = None
+        pygame.mouse.set_pos((display_w_center, display_height - margin_h))
+        pygame.event.clear()
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if xs != None:
+                        result = Tools.scale_buttons(xs, mouse)
+                        if result != None:
+                            return result
+
+            self.display.fill(white)
+            text = "Ich finde das System für diese Aufgabe sehr nützlich."
+            Tools.blit_one_line_at_center(text, m_size, display_h_center -3* margin_h)
+            scale_text = ["Stimme gar nicht zu", "Stimme eher nicht zu", "Neutral", "Stimme eher zu",
+                          "Stimme vollkommen zu"]
+            xs = Tools.blit_scale(self.display, scale_text)
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def measure_diff(self):
+        pygame.time.delay(100)
+        intro = True
+        xs = None
+        pygame.mouse.set_pos((display_w_center, display_height - margin_h))
+        pygame.event.clear()
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if xs != None:
+                        result = Tools.scale_buttons(xs, mouse)
+                        if result != None:
+                            return result
+
+            self.display.fill(white)
+            text = "Geben Sie bitte an, wie schwierig diese Aufgabe für Sie war."
+            Tools.blit_one_line_at_center(text, m_size, display_h_center - 3* margin_h)
+            scale_text = ["sehr leicht", "eher leicht", "mittel schwierig", "eher schwierig", "sehr schwierig"]
+            xs = Tools.blit_scale(self.display, scale_text)
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def start_video(self, trial, text=""):
+        path = stimuli_path + "video/"
+        print(trial)
+        video = VideoFileClip(path + trial[-1], fps_source="fps")
+        video = video.resize((display_width, display_height))
+        intro = True
+        play_button = None
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type == pygame.MOUSEBUTTONDOWN):
+                    mouse = pygame.mouse.get_pos()
+                    if play_button != None:
+                        if play_button.catch_click(mouse, True):
+                            video.preview(fullscreen=True)
+                            video.close()
+                            self.display = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+                            return True
+
+            self.display.fill(white)
+            text_task = "Um das Video zu starten, klicken Sie bitte auf 'PLAY':"
+            Tools.blit_one_line_at_center(text_task, m_size, display_h_center - margin_h/2)
+            ptext.draw(text, (margin_w, margin_h), sysfontname="Arial", fontsize=m_size,
+                       width=display_width - margin_w, color=black)
+            play_button = Tools.Button(hb, wb, display_w_center - (wb / 2), display_h_center + hb, "Arial", m_size)
+            play_button.draw_button(self.display, "PLAY", white, blue)
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def show_video(self, trial, repeat_after=True):
+        repeat = True
+        i = 0
+        while repeat:
+            if repeat_after:
+                self.start_video(trial)
+                pygame.event.clear()
+                r = self.repeat("Wollen Sie das Video noch einmal schauen?")
+                i += 1
+                if r == 1:
+                    repeat=False
+            else:
+                pygame.event.clear()
+                r = self.repeat("Wollen Sie das Video erneut schauen, "
+                                "bevor Sie Ihre endgültige Entscheidung treffen?")
+                i += 1
+                if r == 1:
+                    repeat = False
+                else:
+                    self.start_video(trial)
+        return i
+
+    def display_info(self, trial, mode="B"):
+        pygame.time.delay(300)
+        #values = ["HR: " + str(trial[2]), "AVG Sys: " + str(trial[4]),
+        #         "AVG Dia: " + str(trial[5])]
+        values = []
+        keys = []
+        if trial[6] == 0:
+            pred = "unauffällig"
+        else:
+            pred = "auffällig"
+        values.append(pred)
+        keys.append("System-Einschätzung: ")
+
+        if mode == "C":
+            values.append(trial[7])
+            keys.append("Sicherheit der Systemdiagnose: ")
+
+        values = "\n\n".join(values)
+        keys = "\n\n".join(keys)
+        intro = True
+        weiter_button = None
+        pygame.event.clear()
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif (event.type in [pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP]):
+                    mouse = pygame.mouse.get_pos()
+                    if weiter_button != None:
+                        if weiter_button.catch_click(mouse, True):
+                            return True
+            self.display.fill(white)
+            ptext.draw(keys, (display_w_center-6*margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
+                       width=display_width - margin_w * 1.5, color=black)
+            ptext.draw(values, (display_w_center+margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
+                       width=display_width - margin_w * 1.5, color=black, bold=True)
+            weiter_button = Tools.draw_weiter(self.display)
+            pygame.display.update()
+            self.clock.tick(60)
+
+    def screen_wait(self):
+        intro = True
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_SPACE:
+                        return None
+            self.display.fill(white)
+            Tools.blit_one_line_at_center("Bitte wenden Sie sich an den Versuchsleiter", m_size,
+                                          display_h_center - margin_h)
+            pygame.display.update()
+            self.clock.tick(60)
+
+    # vignette before video
+    # bug - empty 1 list
+    def after_trial(self, data):
+        text = ""
+        q_text = "Im Folgenden wird Ihnen eine Aufnahme gezeigt, bei der Sie Ihre Klassifikation (Auffällig vs. Unauffällig) nach der visualisierten Unterstützung durch das System geändert haben. Im Anschluss sollen Sie begründen, warum Sie an dieser Stelle Ihre Meinung geändert haben."
+
+        if self.group == "CAA":
+            text1 = ""
+            text2 = ""
+            if len(data[data["case"] == 1]) > 0:
+                seq = data[data["case"] == 1].iloc[0, 0]
+                trial = self.trials[self.trials["seq"] == seq].iloc[0, :]
+                q_text = "Sie haben Ihre Meinung trotz Systemempfehlung nicht geändert."
+                self.start_video(trial, q_text)
+                text1 = Tools.text_field(self.display, q_text + " Warum nicht?")
+            if len(data[data["case"] == 2]) > 0:
+                seq = data[data["case"] == 2].iloc[0, 0]
+                trial = self.trials[self.trials["seq"] == seq].iloc[0, :]
+                q_text = "Sie haben Ihre Meinung nach der System Empfehlung geändert."
+                self.start_video(trial, q_text)
+                text2 = Tools.text_field(self.display, q_text)
+            return "1. \n" + text1 + "\n\n2. \n" + text2
+
+        else:
+            if len(data[data["case"] == 1]) > 0:
+                seq = data[data["case"] == 1].iloc[0, 0]
+                trial = self.trials[self.trials["seq"] == seq].iloc[0, :]
+                self.start_video(trial, q_text)
+                text = Tools.text_field(self.display, q_text)
+                return "1. \n" + text
+
+
+
+    def open_question(self):
+        text = Tools.text_field(self.display, "Haben Sie Fragen, Anmerkungen zur Studie?")
+        return text
+
+    def thanks_screen(self):
+        intro = True
+        while intro:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_SPACE:
+                        return None
+            self.display.fill(white)
+            Tools.blit_one_line_at_center("Vielen Dank für Ihre Teilnahme!", m_size, display_h_center - margin_h)
+            Tools.blit_one_line_at_center("Drücken Sie die Leertaste, um das Experiment zu beenden.", m_size,
+                                          display_h_center + margin_h)
+            pygame.display.update()
+            self.clock.tick(60)
+
+

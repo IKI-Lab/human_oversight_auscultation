@@ -1,0 +1,26 @@
+File Nummer;Vignette;HR;IBI;AVG Sys;AVG Dia;Prediction;Certainty;Video
+0;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);61;976;322;667;1;0,00;5_37_1_300.mp4
+1;Auskultation bei einer erwachsenen Frau an der Pulmonalklappe (2. ICR li. PS);60;1006;358;694;1;0,00;6_31_2_300.mp4
+2;Auskultation bei einem erwachsenen Mann an der Mitralklappe (5. ICR li MC);92;649;275;374;0;0,00;11_39_5_300.mp4
+3;Auskultation bei einer erwachsenen Frau an der Aortenklappe (2. ICR re. PS);67;890;384;627;1;0,00;15_28_3_300.mp4
+4;Auskultation bei einer erwachsenen Frau an der Trikuspidalklappe (4. ICR re. PS);76;788;326;461;0;0,00;23_43_4_300.mp4
+5;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);92;651;291;361;1;0,00;25_44_1_300.mp4
+6;Auskultation bei einem erwachsenen Mann an der Aortenklappe (2. ICR re. PS);84;713;292;416;1;0,00;34_15_3_300.mp4
+7;Auskultation bei einem erwachsenen Mann an der Mitralklappe (5. ICR li. MC);42;1419;368;864;1;0,00;35_46_5_300.mp4
+8;Auskultation bei einem erwachsenen Mann an der Trikuspidalklappe (4. ICR re. PS);62;967;336;507;1;0,00;37_48_4_300.mp4
+9;Auskultation bei einem erwachsenen Mann an der Trikuspidalklappe (4. ICR re. PS);123;488;250;238;1;0,00;40_12_4_300.mp4
+10;Auskultation bei einem erwachsenen Mann an der Mitralklappe (5. ICR li. MC);55;1088;342;746;0;0,00;44_8_5_300.mp4
+11;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);72;833;307;525;0;0,00;46_7_BU_300.mp4
+12;Auskultation bei einer erwachsenen Frau an der Trikuspidalklappe (4. ICR re. PS);58;1033;275;341;0;75,08;13_40_4_300.mp4
+13;Auskultation bei einer erwachsenen Frau an der Aortenklappe (2. ICR re. PS);69;867;302;652;1;77,81;30_18_3_300.mp4
+14;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);42;1427;320;1216;0;80,48;43_9_BU_300.mp4
+15;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);70;861;341;464;0;81,08;1_34_1_300.mp4
+16;Auskultation bei einem erwachsenen Mann an der Mitralklappe (5. ICR li. MC);93;648;287;360;0;88,07;42_11_5_300.mp4
+17;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);90;667;311;364;0;97,11;31_45_BU_300.mp4
+18;Auskultation bei einer erwachsenen Frau am Erb'schen Punkt (3. ICR li. PS);76;793;277;516;1;99,39;41_49_BU_300.mp4
+19;Auskultation bei einer erwachsenen Frau an der Mitralklappe (5. ICR li. MC);60;1008;343;665;0;99,42;17_41_5_300.mp4
+20;Auskultation bei einer erwachsenen Frau am Trikuspidalklappe (4. ICR re. PS);74;813;335;479;1;99,91;12_29_4_300.mp4
+21;Auskultation bei einer erwachsenen Frau am Erb'schen Punkt (3. ICR li. PS);86;701;307;398;1;99,92;20_26_1_300.mp4
+22;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);55;1088;339;728;0;99,99;39_6_BU_300.mp4
+23;Auskultation bei einer erwachsenen Frau an der Pulmonalklappe (2. ICR li. PS);64;936;354;582;0;99,99;19_42_2_300.mp4
+24;Auskultation bei einem erwachsenen Mann am Erb'schen Punkt (3. ICR li. PS);75;800;302;500;0;98,08;7_1_Probetrial_2.mp4
