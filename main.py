@@ -24,7 +24,9 @@ def gen_matrix(n, m, rangex, name):
 def loop(trials_iter, group):
     if len(trials_iter) == 0:
         return
-    for i in range(trials_iter.shape[0]-22):
+    for i in range(trials_iter.shape[0]):
+        if i == 19:
+            exp.screen_wait()
         index = trials_iter[i]
         trial = trials.iloc[index, :]
         row = do_trial(group, i, trial)
