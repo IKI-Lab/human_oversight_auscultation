@@ -311,8 +311,8 @@ class Experiment:
     def start_video(self, trial, text=""):
         path = stimuli_path + "video/"
         print(trial)
-        #video = VideoFileClip(path + trial[-1], fps_source="fps")
-        #video = video.resize((display_width, display_height))
+        video = VideoFileClip(path + trial[-1], fps_source="fps")
+        video = video.resize((display_width, display_height))
         intro = True
         play_button = None
         while intro:
@@ -324,8 +324,8 @@ class Experiment:
                     mouse = pygame.mouse.get_pos()
                     if play_button != None:
                         if play_button.catch_click(mouse, True):
-                            #video.preview(fullscreen=True)
-                            #video.close()
+                            video.preview(fullscreen=True)
+                            video.close()
                             self.display = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
                             return True
 

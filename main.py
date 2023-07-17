@@ -52,7 +52,8 @@ def do_trial(group, i, trial):
     res2, react_time2 = exp.classify()
     conf2 = exp.measure_confidence()
     use = exp.measure_usefullness()
-    if i+1 % 5 == 0:
+    print(i)
+    if ((i+1) % 5) == 0:
         trust = exp.measure_trust()
     else:
         trust = -1
