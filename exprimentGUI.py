@@ -5,7 +5,7 @@ from Tools import display_width, display_height, display_w_center, display_h_cen
     margin_w, margin_h, black, white, red, green, blue, m_size, s_size, l_size, hb, wb
 import ptext
 import os, pandas as pd
-from pygame import mixer
+
 
 PATH = os.path.dirname(os.path.abspath("exp1")) + "/"
 pygame.init()
