@@ -34,6 +34,7 @@ class Experiment:
             lines = f.readlines()
         instructions = "".join(lines)
         split = instructions.split('\n\n\n', 4)
+        print(split)
         title1 = split[0]
         title2 = split[2]
         text1 = split[1]
@@ -53,23 +54,39 @@ class Experiment:
         Tools.screen_with_text(self.display, text, (margin_w, margin_h*1.3), s_size/1.5,
                                self.clock, title=title, image="txt/example.png")
 
+        with open('txt/instructions_spectr2') as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        split = instructions.split('\n', 1)
+        title2 = split[0]
+        text2 = split[1]
+        Tools.screen_with_text(self.display, text2, (margin_w, margin_h * 1.3), s_size,
+                               self.clock, title=title2)
+
 
     def group_instruct(self, mode=""):
-        if mode=="C":
-            source = 'txt/instruct_c'
+        if mode=="A":
+            source = 'txt/probe_a'
         else:
-            source = 'txt/instruct_p'
+            source = 'txt/probe_b'
         with open(source) as f:
             lines = f.readlines()
         instructions = "".join(lines)
         split = instructions.split('\n\n\n', 3)
-        title2 = split[1]
-        text1 = split[0]
+        title = split[0]
+        text1 = split[1]
         text2 = split[2]
         Tools.screen_with_text(self.display, text1, (margin_w, margin_h * 1.3), s_size,
-                               self.clock)
+                               self.clock, title=title)
         Tools.screen_with_text(self.display, text2, (margin_w, margin_h * 1.3), s_size,
-                               self.clock, title=title2)
+                               self.clock, title=title)
+        source = 'txt/probe_2'
+        with open(source) as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 1.3), s_size,
+                               self.clock)
+
 
     def probe(self):
         path = "probe_a"
@@ -129,6 +146,12 @@ class Experiment:
             xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [blue, blue])
             pygame.display.update()
             self.clock.tick(60)
+
+    def exp_break20(self):
+        with open('txt/breakafter20') as f:
+            lines = f.readlines()
+        instructions = "".join(lines)
+        Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 2.5), s_size , self.clock)
 
     def exp_start(self):
         with open('txt/post_example_instructions') as f:

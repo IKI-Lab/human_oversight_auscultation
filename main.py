@@ -25,8 +25,8 @@ def loop(trials_iter, group):
     if len(trials_iter) == 0:
         return
     for i in range(trials_iter.shape[0]):
-        if i == 19:
-            exp.screen_wait()
+        if i == 20:
+            exp.exp_break20()
         index = trials_iter[i]
         trial = trials.iloc[index, :]
         row = do_trial(group, i, trial)
@@ -65,7 +65,6 @@ def do_trial(group, i, trial):
 def test(group):
     test = True
     trial = trials.iloc[-1, :]  # takes last sample from trial.csv
-    exp.probe()
     while (test):
         do_trial(group, 0, trial)
         repeat = exp.probe_end()
@@ -104,6 +103,7 @@ if __name__ == '__main__':
         exp.welcome()
         exp.instruct()
         exp.instruct2()
+        exp.group_instruct(group)
         test(group)
         exp.exp_start()
     name = Tools.set_filename(exp.group, key)
