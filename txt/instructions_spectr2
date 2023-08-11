@@ -2,7 +2,7 @@ Systeminformationen:
 
 
 
-Das KI-System basiert auf einem Trainingsdatensatz von PhysioNet Computing in Cardiology (2016) mit 3153 Dateien und Circor Digiscope (2022) mit 5272 Audiodateien von 1500 Personen zwischen 0 und 21 Jahren.
+Das KI-System basiert auf einem Trainingsdatensatz von PhysioNet Computing in Cardiology (2016) mit 3153 Dateien und einem Datensatz von Circor Digiscope (2022) mit 5272 Audiodateien von 1500 Personen zwischen 0 und 21 Jahren.
 
 Die ermittelte Genauigkeit beträgt 96% mit einer Sensitivität von 97% und einer Spezifität von 89%.
 
