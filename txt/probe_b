@@ -1,20 +1,15 @@
-Experimentalablauf:
-
-
+Vor Beginn des Experiments findet ein Probedurchlauf statt, welcher im Folgenden erläutert wird:
 
 Zuerst wird Ihnen eine Patientenvignette mit Geschlecht, Altersgruppe und Auskultationsort angezeigt.
 
-Anschließend hören Sie die 10-30 sekündige Aufnahme inklusive visualisierter Darstellung. Bei Bedarf können Sie diese Aufnahme beliebig oft wiederholen oder auch vorzeitig abbrechen.
+Anschließend wird die 10-30 sekündige Aufnahme inklusive visualisierter Darstellung abgespielt. Sie können diese Aufnahme beliebig oft wiederholen oder auch vorzeitig abbrechen.
 
-Nachfolgend werden Sie gebeten, die gehörte Aufnahme entweder als auffällig (pathologisches Strömungsgeräusch) oder unauffällig (kein pathologisches Strömungsgeräusch) zu klassifizieren. Rhythmusstörungen sowie Tachy- und Bradykardien zählen hierbei nicht zu den zu erkennenden Pathologien!
+Danach sollen Sie die gehörte Aufnahme entweder als “auffällig” (pathologisches Strömungsgeräusch) oder “unauffällig” (kein pathologisches Strömungsgeräusch) klassifizieren. Zur Erinnerung: Rhythmusstörungen sowie Tachy- und Bradykardien zählen hierbei nicht zu “auffälligen” Pathologien!
 
+Im Anschluss an die Klassifikation sollen Sie angeben, wie sicher Sie sich beim Stellen Ihrer Diagnose sind. Die Skala geht dabei von 1 (sehr unsicher) bis 5 (sehr sicher). 
 
+Dann erhalten Sie die Einschätzung des KI-Systems (entweder "unauffällig" oder "auffällig”). Sie haben hiernach die Möglichkeit, die Aufnahme nochmal abzuspielen und die Herztöne erneut zu klassifizieren. Es folgen die Fragen, 1.) wie sicher Sie sich beim Stellen Ihrer Diagnose sind, 2.) ob die Auswertungshilfe des Systems für Sie nützlich war und 3.) wie sehr Sie dem System vertrauen.
 
+Hinweis: Im Experiment wird Frage 3 nur in jedem fünften Durchgang gestellt.
 
-Im Anschluss an die Klassifikation sollen Sie angeben, wie sicher Sie sich beim Stellen Ihrer Diagnose sind. Die Skala geht dabei von 1 (sehr unsicher) bis 5 (sehr sicher).
-
-Danach wird die Systementscheidung der Entscheidgungsunterstützung entweder als "unauffällig" oder als "auffällig" präsentiert. Sie haben hiernach die Möglichkeit, sich die Aufnahme nochmals anzuhören und die Herztöne erneut zu klassifizieren. Darauf folgt ein weiteres Mal die Frage, wie sicher Sie sich beim Stellen Ihrer Diagnose sind (Skala von 1 (sehr unsicher) bis 5 (sehr sicher)).
-
-Nachfolgend wird erfragt, ob die Auswertungshilfe des Systems für Sie nützlich war, mit einer Skalierung von 1 (ich stimme gar nicht zu) bis 5 (ich stimme voll und ganz zu).
-
-Nach je fünf Audiodateien sollen Sie auf einer Skala von 1 (ich stimme gar nicht zu) bis 5 (ich stimme voll und ganz zu) Ihr Vertrauen in das System angeben.
+Wenn Sie die Instruktionen verstanden haben, drücken Sie „WEITER“.
