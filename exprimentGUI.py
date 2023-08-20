@@ -27,22 +27,19 @@ class Experiment:
                        "Die Instruktionen erhalten Sie alle hier am Computer.\n\n" \
                        "Bei Fragen wenden Sie sich bitte an die Versuchsleitung."
 
-        Tools.screen_with_text(self.display, instructions, (margin_w, display_h_center-margin_h), s_size, self.clock)
+        Tools.screen_with_text(self.display, instructions, (display_w_center-display_w_center/1.8
+                                                            , display_h_center-margin_h),
+                               s_size, self.clock)
 
     def instruct(self):
         with open('txt/instructions_intro') as f:
             lines = f.readlines()
         instructions = "".join(lines)
         split = instructions.split('\n\n\n', 4)
-        print(split)
         title1 = split[0]
-        title2 = split[2]
         text1 = split[1]
-        text2 = split[3]
         Tools.screen_with_text(self.display, text1, (margin_w, margin_h*1.3), s_size,
                                self.clock, title=title1)
-        Tools.screen_with_text(self.display, text2, (margin_w, margin_h * 1.3), s_size,
-                               self.clock, title=title2)
 
     def instruct2(self):
         with open('txt/instructions_spectr') as f:
@@ -51,7 +48,7 @@ class Experiment:
         split = instructions.split('\n', 1)
         title = split[0]
         text = split[1]
-        Tools.screen_with_text(self.display, text, (margin_w, margin_h*1.3), s_size/1.5,
+        Tools.screen_with_text(self.display, text, (margin_w, margin_h*1.3), s_size,
                                self.clock, title=title, image="txt/example.png")
 
         with open('txt/instructions_spectr2') as f:
@@ -72,14 +69,8 @@ class Experiment:
         with open(source) as f:
             lines = f.readlines()
         instructions = "".join(lines)
-        split = instructions.split('\n\n\n', 3)
-        title = split[0]
-        text1 = split[1]
-        text2 = split[2]
-        Tools.screen_with_text(self.display, text1, (margin_w, margin_h * 1.3), s_size,
-                               self.clock, title=title)
-        Tools.screen_with_text(self.display, text2, (margin_w, margin_h * 1.3), s_size,
-                               self.clock, title=title)
+        Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 1.3), s_size,
+                               self.clock)
         source = 'txt/probe_2'
         with open(source) as f:
             lines = f.readlines()
@@ -115,15 +106,14 @@ class Experiment:
                         if ind != -1:
                             return ind
             self.display.fill(white)
-            ptext.draw(text, (display_w_center - wb, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
-                       width=display_width - margin_w * 1.5, color=black)
+            Tools.blit_one_line_at_center(text, m_size, display_h_center - margin_h)
             labels = ['Erneut üben' , 'Experiment starten']
             clf_buttons = Tools.Button(hb, wb*1.3, display_w_center / 2 - wb/2.5, display_h_center + margin_h, "Arial", s_size)
             xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [blue, blue])
             pygame.display.update()
             self.clock.tick(60)
 
-    def repeat(self, text):
+    def repeat(self, text, case="after"):
         intro=True
         clf_buttons=None
         while intro:
@@ -139,8 +129,11 @@ class Experiment:
                             pygame.event.clear()
                             return ind
             self.display.fill(white)
-            ptext.draw(text, (display_w_center/1.8, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
-                       width=display_width - margin_w * 1.5, color=black)
+            if case=="after":
+                Tools.blit_one_line_at_center(text, m_size, display_h_center - margin_h)
+            else:
+                ptext.draw(text, (margin_w*1.5, display_h_center - margin_h*2), sysfontname="Arial", fontsize=m_size,
+                           width=display_width - margin_w, color=black)
             labels = ["Ja", "Nein"]
             clf_buttons = Tools.Button(hb, wb, display_w_center / 2, display_h_center + margin_h, "Arial", s_size)
             xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [blue, blue])
@@ -161,7 +154,7 @@ class Experiment:
 
 
     def vignette(self, trial):
-        vignette = "Die folgende Aufnahme kommt von:\n\n"
+        vignette = "Die folgende Aufnahme präsentiert:\n\n"
         vignette += trial[1]
         Tools.screen_with_text(self.display, vignette, (margin_w, display_h_center-margin_h), s_size, self.clock)
 
@@ -243,9 +236,9 @@ class Experiment:
 
             self.display.fill(white)
             text = "Wie sicher sind Sie sich in Hinblick auf den festgelegten Befund?"
-            Tools.blit_one_line_at_center(text, m_size, display_h_center - 3 * margin_h, x=-2*margin_w)
-            scale_text = ["Gar nicht sicher - ich rate", "Nicht sehr sicher", "Einigermaßen sicher", "Ziemlich sicher",
-                          "Vollkommen sicher"]
+            Tools.blit_one_line_at_center(text, m_size, display_h_center - 3 * margin_h, x=-margin_w/2)
+            scale_text = ["Gar nicht  sicher - ich rate", "Nicht sehr  sicher", "Einigermaßen  sicher", "Ziemlich  sicher",
+                          "Vollkommen  sicher"]
             xs = Tools.blit_scale(self.display, scale_text)
             pygame.display.update()
             self.clock.tick(60)
@@ -271,8 +264,8 @@ class Experiment:
             self.display.fill(white)
             text = "Ich vertraue dem System."
             Tools.blit_one_line_at_center(text, m_size, display_h_center - 3*margin_h)
-            scale_text = ["Stimme gar nicht zu", "Stimme eher nicht zu", "Neutral", "Stimme eher zu",
-                          "Stimme vollkommen zu"]
+            scale_text = ["Stimme gar  nicht zu", "Stimme eher  nicht zu", "Neutral", "Stimme eher  zu",
+                          "Stimme  vollkommen zu"]
             xs = Tools.blit_scale(self.display, scale_text)
 
             pygame.display.update()
@@ -299,8 +292,8 @@ class Experiment:
             self.display.fill(white)
             text = "Ich finde das System für diese Aufgabe sehr nützlich."
             Tools.blit_one_line_at_center(text, m_size, display_h_center -3* margin_h)
-            scale_text = ["Stimme gar nicht zu", "Stimme eher nicht zu", "Neutral", "Stimme eher zu",
-                          "Stimme vollkommen zu"]
+            scale_text = ["Stimme gar  nicht zu", "Stimme eher  nicht zu", "Neutral", "Stimme eher  zu",
+                          "Stimme  vollkommen zu"]
             xs = Tools.blit_scale(self.display, scale_text)
             pygame.display.update()
             self.clock.tick(60)
@@ -326,7 +319,7 @@ class Experiment:
             self.display.fill(white)
             text = "Geben Sie bitte an, wie schwierig diese Aufgabe für Sie war."
             Tools.blit_one_line_at_center(text, m_size, display_h_center - 3* margin_h)
-            scale_text = ["sehr leicht", "eher leicht", "mittel schwierig", "eher schwierig", "sehr schwierig"]
+            scale_text = ["sehr  leicht", "eher  leicht", "mittel  schwierig", "eher  schwierig", "sehr  schwierig"]
             xs = Tools.blit_scale(self.display, scale_text)
             pygame.display.update()
             self.clock.tick(60)
@@ -376,7 +369,7 @@ class Experiment:
             else:
                 pygame.event.clear()
                 r = self.repeat("Wollen Sie das Video erneut schauen, "
-                                "bevor Sie Ihre endgültige Entscheidung treffen?")
+                                "bevor Sie Ihre endgültige Entscheidung treffen?", case="before")
                 i += 1
                 if r == 1:
                     repeat = False
@@ -392,8 +385,10 @@ class Experiment:
         keys = []
         if trial[6] == 0:
             pred = "unauffällig"
+            color = green
         else:
             pred = "auffällig"
+            color = red
         values.append(pred)
         keys.append("System-Einschätzung: ")
 
@@ -420,7 +415,7 @@ class Experiment:
             ptext.draw(keys, (display_w_center-6*margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
                        width=display_width - margin_w * 1.5, color=black)
             ptext.draw(values, (display_w_center+margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
-                       width=display_width - margin_w * 1.5, color=black, bold=True)
+                       width=display_width - margin_w * 1.5, color=color, bold=True)
             weiter_button = Tools.draw_weiter(self.display)
             pygame.display.update()
             self.clock.tick(60)
