@@ -369,7 +369,7 @@ class Experiment:
             if repeat_after:
                 self.start_video(trial)
                 pygame.event.clear()
-                r = self.repeat("Wollen Sie das Video noch einmal schauen?")
+                r = self.repeat("                              Wollen Sie das Video noch einmal schauen?")
                 i += 1
                 if r == 1:
                     repeat=False
