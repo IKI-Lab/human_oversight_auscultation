@@ -24,9 +24,9 @@ wb = display_width*0.2
 hb = display_height*0.085
 
 fontname = "Arial"
-s_size = 30
-m_size = 50
-l_size = 80
+s_size = 25
+m_size = 45
+l_size = 65
 medium_font = pygame.font.SysFont(fontname, m_size)
 small_font = pygame.font.SysFont(fontname, s_size)
 big_font = pygame.font.SysFont(fontname, l_size)
@@ -62,7 +62,7 @@ def blit_scale(display, text):
     xs = []
     for i in range(0, 5):
         x_t = (size * 3.7 * i + size * 2)
-        label = multiline(text[i].split(" ", 1), small_font, black)
+        label = multiline(text[i].split("  ", 1), small_font, black)
         for line in range(len(label)):
             display.blit(label[line], ((x_t)-x/3.7, y * 1.3 + (line * size/2)))
         TextSurf2, TextRect2 = text_objects(str(i+1), medium_font, white)
