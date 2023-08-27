@@ -42,14 +42,8 @@ class Experiment:
                                self.clock, title=title1)
 
     def instruct2(self):
-        with open('txt/instructions_spectr') as f:
-            lines = f.readlines()
-        instructions = "".join(lines)
-        split = instructions.split('\n', 1)
-        title = split[0]
-        text = split[1]
-        Tools.screen_with_text(self.display, text, (margin_w, margin_h*1.3), s_size,
-                               self.clock, title=title, image="txt/example.png")
+        image = "txt/systeminfo.png"
+        Tools.screen_with_image(self.display, image)
 
         with open('txt/instructions_spectr2') as f:
             lines = f.readlines()
@@ -68,15 +62,21 @@ class Experiment:
             source = 'txt/probe_b'
         with open(source) as f:
             lines = f.readlines()
-        instructions = "".join(lines)
-        Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 1.3), s_size,
-                               self.clock)
+            lines = "".join(lines)
+            split = lines.split("\n\n\n", 1)
+            title = split[0]
+            instructions = split[1]
+            Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 1.3), s_size,
+                               self.clock, title=title)
         source = 'txt/probe_2'
         with open(source) as f:
             lines = f.readlines()
-        instructions = "".join(lines)
-        Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 1.3), s_size,
-                               self.clock)
+            lines = "".join(lines)
+            split = lines.split("\n\n\n", 1)
+            title = split[0]
+            instructions = split[1]
+            Tools.screen_with_text(self.display, instructions, (margin_w, margin_h * 1.3), s_size,
+                                   self.clock, title=title)
 
 
     def probe(self):
@@ -362,7 +362,7 @@ class Experiment:
             if repeat_after:
                 self.start_video(trial)
                 pygame.event.clear()
-                r = self.repeat("                              Wollen Sie das Video noch einmal schauen?")
+                r = self.repeat("Wollen Sie das Video noch einmal schauen?")
                 i += 1
                 if r == 1:
                     repeat=False

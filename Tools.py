@@ -109,6 +109,29 @@ def screen_with_text(display, text, pos, text_size, clock, title="", image=""):
         pygame.display.update()
         clock.tick(60)
 
+def screen_with_image(display, image):
+    intro = True
+    weiter_button = None
+    pygame.event.clear()
+    while intro:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                quit()
+            elif (event.type == pygame.MOUSEBUTTONDOWN):
+                mouse = pygame.mouse.get_pos()
+                if weiter_button != None:
+                    if weiter_button.catch_click(mouse, True):
+                        return True
+        display.fill(white)
+        if image != "":
+            imp = pygame.image.load(image).convert()
+            imp = pygame.transform.smoothscale(imp, (display_width * 0.8, display_height * 0.8))
+            display.blit(imp, (display_width * 0.05, display_height * 0.05))
+        weiter_button = draw_weiter(display)
+        pygame.display.update()
+        clock.tick(60)
+
 
 def text_field(display, q_text):
     # basic font for user typed
