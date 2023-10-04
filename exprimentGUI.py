@@ -412,9 +412,9 @@ class Experiment:
                         if weiter_button.catch_click(mouse, True):
                             return True
             self.display.fill(white)
-            ptext.draw(keys, (display_w_center-6*margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
+            ptext.draw(keys, (display_w_center-6*margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=m_size,
                        width=display_width - margin_w * 1.5, color=black)
-            ptext.draw(values, (display_w_center+margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=s_size,
+            ptext.draw(values, (display_w_center+margin_w, display_h_center-margin_h), sysfontname="Arial", fontsize=m_size,
                        width=display_width - margin_w * 1.5, color=color, bold=True)
             weiter_button = Tools.draw_weiter(self.display)
             pygame.display.update()
