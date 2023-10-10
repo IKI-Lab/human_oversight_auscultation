@@ -24,7 +24,7 @@ def gen_matrix(n, m, rangex, name):
 def loop(trials_iter, group):
     if len(trials_iter) == 0:
         return
-    for i in range(trials_iter.shape[0]-20): # trials_iter.shape[0]-20 means gesamtanzahl an trials - 20
+    for i in range(trials_iter.shape[0]): # trials_iter.shape[0]-20 means gesamtanzahl an trials - 20
         if i == 20:
             exp.exp_break20()
         index = trials_iter[i]
