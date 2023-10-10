@@ -8,10 +8,8 @@ Anschließend wird die 10-30 sekündige Aufnahme inklusive visualisierter Darste
 
 Danach sollen Sie die gehörte Aufnahme entweder als “auffällig” (pathologisches Strömungsgeräusch) oder “unauffällig” (kein pathologisches Strömungsgeräusch) klassifizieren. Zur Erinnerung: Rhythmusstörungen sowie Tachy- und Bradykardien zählen hierbei nicht zu “auffälligen” Pathologien!
 
-Im Anschluss an die Klassifikation sollen Sie angeben, wie sicher Sie sich beim Stellen Ihrer Diagnose sind. Die Skala geht dabei von 1 (sehr unsicher) bis 5 (sehr sicher). 
+Im Anschluss an die Klassifikation sollen Sie angeben, wie sicher Sie sich beim Stellen Ihrer Diagnose sind.
 
-Dann erhalten Sie die Einschätzung des KI-Systems (entweder "unauffällig" oder "auffällig”). Sie haben hiernach die Möglichkeit, die Aufnahme nochmal abzuspielen und die Herztöne erneut zu klassifizieren. Es folgen die Fragen, 1.) wie sicher Sie sich beim Stellen Ihrer Diagnose sind, 2.) ob die Auswertungshilfe des Systems für Sie nützlich war und 3.) wie sehr Sie dem System vertrauen.
-
-Hinweis: Im Experiment wird Frage 3 nur in jedem fünften Durchgang gestellt.
+Dann erhalten Sie die Einschätzung des KI-Systems (entweder "unauffällig" oder "auffällig”). Sie haben hiernach die Möglichkeit, die Aufnahme nochmal abzuspielen, bevor Sie die Herztöne erneut klassifizieren. Es folgen die Fragen, wie sicher Sie sich beim Stellen Ihrer Diagnose sind und ob die Auswertungshilfe des Systems für Sie nützlich war. In jedem fünften Durchgang werden Sie zusätzlich gefragt, wie sehr Sie dem KI-System vertrauen.
 
 Wenn Sie die Instruktionen verstanden haben, drücken Sie „WEITER“.
