@@ -22,6 +22,10 @@ class Experiment:
         self.clock = clock
 
     def welcome(self):
+        """
+        - der erste Bildschirm
+        :return:
+        """
         instructions = "Herzlich Willkommen zu diesem Experiment zur digitalen Auskultation!\n\n" \
                        "Im Folgenden werden Sie verschiedene Fragebögen und Aufgaben erhalten.\n\n" \
                        "Die Instruktionen erhalten Sie alle hier am Computer.\n\n" \
@@ -32,6 +36,11 @@ class Experiment:
                                s_size, self.clock)
 
     def instruct(self):
+        """
+        Ein Bildschirm, der die Instruktionen aus einer Textdatei liest und zeigt. Alle weitere Funktionen,
+        die Prefix "instruct" haben, sind eine Modifizierung von dieser Funktion
+        :return:
+        """
         with open('txt/instructions_intro') as f:
             lines = f.readlines()
         instructions = "".join(lines)
@@ -79,7 +88,7 @@ class Experiment:
                                    self.clock, title=title)
 
 
-    def probe(self):
+    def instruct_probe(self):
         path = "probe_a"
         with open('txt/'+path) as f:
             lines = f.readlines()
@@ -91,9 +100,13 @@ class Experiment:
                                s_size, self.clock, title=title)
 
     def probe_end(self):
-        text="Wollen Sie den Probedurchlauf erneut starten?"
-        intro=True
-        clf_buttons=None
+        """
+        Ein Bildschirm, wo abgefragt wird, ob der Proband den Probedurchlauf noch ein mal machen will
+        :return:
+        """
+        text = "Wollen Sie den Probedurchlauf erneut starten?"
+        intro = True
+        clf_buttons = None
         while intro:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -106,14 +119,29 @@ class Experiment:
                         if ind != -1:
                             return ind
             self.display.fill(white)
-            Tools.blit_one_line_at_center(text, m_size, display_h_center - margin_h)
-            labels = ['Erneut üben' , 'Experiment starten']
-            clf_buttons = Tools.Button(hb, wb*1.3, display_w_center / 2 - wb/2.5, display_h_center + margin_h, "Arial", s_size)
-            xs = clf_buttons.draw_group(self.display, labels, display_width / 8, white, [blue, blue])
+            Tools.blit_one_line_at_center(
+                text, m_size,
+                display_h_center - margin_h
+            )
+            labels = ['Erneut üben', 'Experiment starten']
+            clf_buttons = Tools.Button(
+                hb, wb*1.3, display_w_center / 2 - wb/2.5,
+                display_h_center + margin_h, "Arial", s_size
+            )
+            xs = clf_buttons.draw_group(
+                self.display, labels,
+                display_width / 8, white, [blue, blue]
+            )
             pygame.display.update()
             self.clock.tick(60)
 
     def repeat(self, text, case="after"):
+        """
+        ein Bildschirm, der abfragt, ob der Proband noch mal das Video schauen will
+        :param text: Formulierung der Frage
+        :param case: str = [before", "after"] : wird die Frage "before" or "after" Video angezeigt.
+        :return:
+        """
         intro=True
         clf_buttons=None
         while intro:
@@ -154,12 +182,23 @@ class Experiment:
 
 
     def vignette(self, trial):
+        """
+        hier wird die Vignette konstruiert
+        :param trial: list() - eine Zeile von trials.csv als Liste
+        :return:
+        """
         vignette = "Die folgende Aufnahme präsentiert:\n\n"
         vignette += trial[1]
         Tools.screen_with_text(self.display, vignette, (margin_w, display_h_center-margin_h), s_size, self.clock)
 
 
     def play_record(self, trial):
+        """
+        hier wird ein Bildschirm konstruiert, auf Dem ein Text sowie eine Play-Button angezeigt werden.
+        Nachdem die Button betätigt wird, wird eine Audio-Aufnahme gespielt.
+        :param trial: list() - eine Zeile von trials.csv als Liste
+        :return:
+        """
         record = pygame.mixer.Sound(stimuli_path + "audio/" + trial[2])
         intro = True
         play_button = None
@@ -190,6 +229,11 @@ class Experiment:
     # displays screen with the sentence "Klassifizieren Sie bitte die Aufnahme" & two buttons "Auffällig" und "Unauffällig".
     # outputs 1 for Auffällig or 0 for Unauffällig as well as the reaction time
     def classify(self):
+        """
+
+        :return:  two buttons "Auffällig" und "Unauffällig".
+
+        """
         pygame.time.delay(150)
         pygame.mouse.set_pos((display_w_center, display_h_center))
         start = pygame.time.get_ticks()
