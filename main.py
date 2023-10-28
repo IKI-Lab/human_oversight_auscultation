@@ -67,6 +67,7 @@ def test(group):
     trial = trials.iloc[-1, :]  # takes last sample from trial.csv
     while (test):
         do_trial(group, 0, trial)
+        trust = exp.measure_trust()
         repeat = exp.probe_end()
         if repeat == 1:
             test = False
@@ -108,12 +109,7 @@ if __name__ == '__main__':
         exp.exp_start()
     name = Tools.set_filename(exp.group, key)
     loop(trials_iter ,group)
-    # text_open = exp.open_question()
     exp.screen_wait()
-    # print(text_open)
-    # with open(global_path + name[:4] + '_txt_fields' + '.txt', 'w') as f:
-    #    f.write(text_open)
     pygame.quit()
     quit()
 
-# restore

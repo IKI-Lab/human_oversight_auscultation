@@ -379,8 +379,6 @@ class Experiment:
 
     def display_info(self, trial, mode="B"):
         pygame.time.delay(300)
-        #values = ["HR: " + str(trial[2]), "AVG Sys: " + str(trial[4]),
-        #         "AVG Dia: " + str(trial[5])]
         values = []
         keys = []
         if trial[6] == 0:
