@@ -226,12 +226,12 @@ class Experiment:
             pygame.display.update()
             self.clock.tick(60)
 
-    # displays screen with the sentence "Klassifizieren Sie bitte die Aufnahme" & two buttons "Auffällig" und "Unauffällig".
-    # outputs 1 for Auffällig or 0 for Unauffällig as well as the reaction time
+
     def classify(self):
         """
-
-        :return:  two buttons "Auffällig" und "Unauffällig".
+        displays screen with the sentence "Klassifizieren Sie bitte die Aufnahme"
+        & two buttons "Auffällig" und "Unauffällig".
+        :return: [1 or 0, float] : 1 = Auffällig or 0 = Unauffällig & the reaction time
 
         """
         pygame.time.delay(150)
@@ -264,6 +264,11 @@ class Experiment:
             self.clock.tick(60)
 
     def measure_confidence(self):
+        """
+        ein Bildschirm mit einer Skala und einer Frage. Die Frage wird in 'text' definiert.
+        Die Skala-Werte in 'scale_text'.
+        :return: int : das Ergebnis als Index des ausgewählten Elements in 'scale_text'
+        """
         pygame.time.delay(100)
         intro = True
         xs = None
@@ -288,6 +293,11 @@ class Experiment:
             self.clock.tick(60)
 
     def measure_trust(self):
+        """
+        ein Bildschirm mit einer Skala und einer Frage. Die Frage wird in 'text' definiert.
+        Die Skala-Werte in 'scale_text'.
+        :return: int : das Ergebnis als Index des ausgewählten Elements in 'scale_text'
+        """
         pygame.time.delay(100)
         intro = True
         xs = None
@@ -316,6 +326,11 @@ class Experiment:
             self.clock.tick(60)
 
     def measure_usefullness(self):
+        """
+        ein Bildschirm mit einer Skala und einer Frage. Die Frage wird in 'text' definiert.
+        Die Skala-Werte in 'scale_text'.
+        :return: int : das Ergebnis als Index des ausgewählten Elements in 'scale_text'
+        """
         pygame.time.delay(100)
         intro = True
         xs = None
@@ -343,6 +358,11 @@ class Experiment:
             self.clock.tick(60)
 
     def measure_diff(self):
+        """
+        ein Bildschirm mit einer Skala und einer Frage. Die Frage wird in 'text' definiert.
+        Die Skala-Werte in 'scale_text'.
+        :return: int : das Ergebnis als Index des ausgewählten Elements in 'scale_text'
+        """
         pygame.time.delay(100)
         intro = True
         xs = None
@@ -369,6 +389,12 @@ class Experiment:
             self.clock.tick(60)
 
     def start_video(self, trial, text=""):
+        """
+        hier wird ein Bildschirm konstruiert, auf Dem ein Text sowie eine Play-Button angezeigt werden.
+        Nachdem die Button betätigt wird, wird eine Video-Aufnahme gespielt.
+        :param trial: list() - eine Zeile von trials.csv als Liste
+        :return:
+        """
         path = stimuli_path + "video/"
         print(trial)
         video = VideoFileClip(path + trial[-1], fps_source="fps")
@@ -400,6 +426,13 @@ class Experiment:
             self.clock.tick(60)
 
     def show_video(self, trial, repeat_after=True):
+        """
+        ein Bildschirm, der aus 2 Bildschirme besteht. Ein mal wird abgefragt, ob das Video
+        noch ein mal abgespielt werden soll. Und bei 'ja' wird das Video gestartet.
+        :param trial: list() - eine Zeile von trials.csv als Liste
+        :param repeat_after: True - gefragt wird nach dem Video, False - gefragt wird vor dem Video
+        :return: int : wie oft wurde das Video abgespielt
+        """
         repeat = True
         i = 0
         while repeat:
@@ -422,6 +455,12 @@ class Experiment:
         return i
 
     def display_info(self, trial, mode="B"):
+        """
+        Systemwerte werden hier angezeigt.
+        :param trial: list() - eine Zeile von trials.csv als Liste
+        :param mode: str : Probandengruppe oder Block
+        :return:
+        """
         pygame.time.delay(300)
         values = []
         keys = []
@@ -463,6 +502,10 @@ class Experiment:
             self.clock.tick(60)
 
     def screen_wait(self):
+        """
+        Ein Wait-Screen, der mit einem Space-Key abgebrochen werden kann
+        :return:
+        """
         intro = True
         while intro:
             for event in pygame.event.get():
@@ -512,6 +555,10 @@ class Experiment:
 
 
     def open_question(self):
+        """
+        ein Bildschirm mit einem Textfield wird erzeugt.
+        :return:
+        """
         text = Tools.text_field(self.display, "Haben Sie Fragen, Anmerkungen zur Studie?")
         return text
 

@@ -14,6 +14,14 @@ seqs = pd.read_csv(PATH + "matrix.csv", sep=",", index_col=0)
 # 40 trials + test, 48 probanden
 # test with 24*48
 def gen_matrix(n, m, rangex, name):
+    """
+    die Zuordnungsmatrix wird generiert
+    :param n: int : # der Probanden
+    :param m: int : # der Trials
+    :param rangex: Wertebereich für Generation
+    :param name: str : file name
+    :return:
+    """
     matrix = pd.DataFrame(columns=range(0, m))
     for i in range(n):
         randomlist = random.sample(rangex, m)
@@ -22,6 +30,14 @@ def gen_matrix(n, m, rangex, name):
 
 
 def loop(trials_iter, group):
+    """
+    Die Hauptschleife, in der iteriert wird.
+    Die Ergebnisse werden nach jeder Iteration (nach jedem Trial) in die .csv-Datei gespeichert.
+    :param trials_iter: eine Liste mit den IDs aus trials.csv
+    zB [5,3] - es werden 2 mal iteriert, erst kommt 5.Fall, dann 3.
+    :param group:str : Probandengruppe
+    :return:
+    """
     if len(trials_iter) == 0:
         return
     for i in range(trials_iter.shape[0]): # trials_iter.shape[0]-20 means gesamtanzahl an trials - 20
@@ -36,6 +52,13 @@ def loop(trials_iter, group):
 
 
 def do_trial(group, i, trial):
+    """
+    Hier wird die Screen-Reihenfolge für jede Iteration (jedes Trial) definiert
+    :param group:str : Probandengruppe
+    :param i: int: trial number in der Hauptschleife
+    :param trial: list() - eine Zeile von trials.csv als Liste
+    :return: list() - Ergebnisliste
+    """
     exp.vignette(trial)
     if group == "B":
         repeat = exp.show_video(trial)
@@ -63,6 +86,11 @@ def do_trial(group, i, trial):
 
 
 def test(group):
+    """
+    definiert die Screen-Reihenfolge des Probedurchlaufes
+    :param group:str : Probandengruppe
+    :return:
+    """
     test = True
     trial = trials.iloc[-1, :]  # takes last sample from trial.csv
     while (test):
@@ -74,6 +102,11 @@ def test(group):
 
 
 def restore_session():
+    """
+    beim Abbruch des Experiments wird den Ablauf des Experimentes wiederherstellt,
+    das Experiment fängt wieder ab dem letzten gemachten Trial an.
+    :return:
+    """
     file = input("Enter the file name (see directory files): ")
     data = pd.read_csv(global_path + file)
     key = int(input("Enter the key: "))
