@@ -9,19 +9,19 @@ You are free to use, share, and modify the content, as long as you **attribute t
 
 ## Project Structure
 ```bash
-The project is organized as follows:\
-├── main.py # Main entry point for the application\
-├── util # Helper functions\
-├──── ptext.py # pygame-text library for advanced formatting\
-├── gui # main GUI classes\
-├── instructions # Contains instructional screens for participants\
-├── stimuli\
-├──── video # Directory containing stimuli (audio, video, etc.)\
-├──── csv\
-├────── matrix.csv # Sequence matrix for trials\
-├────── trials.csv # Main trial data\
-├── requirements.txt # Python dependencies\
-└── README.md\
+The project is organized as follows:
+├── main.py # Main entry point for the application
+├── util # Helper functions
+├──── ptext.py # pygame-text library for advanced formatting
+├── gui # main GUI classes
+├── instructions # Contains instructional screens for participants
+├── stimuli
+├──── video # Directory containing stimuli (audio, video, etc.)
+├──── csv
+├────── matrix.csv # Sequence matrix for trials
+├────── trials.csv # Main trial data
+├── requirements.txt # Python dependencies
+└── README.md
 ```
 ## Setup
 
@@ -41,5 +41,3 @@ To set up and run the experiment, follow these steps:
    pip install -e .
   ```
 5. **Run `main.py` from `src` folder**
-
-**Tools.py** - hier werden funktionen, die Screen-Templates erzeugen. Z.B. `screen_with_image(image: str)` nimmt ein Pfad zu einem Bild und gibt ein Screen mit dem Bild darauf.
