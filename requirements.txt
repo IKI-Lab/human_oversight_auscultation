@@ -1,3 +1,5 @@
 moviepy==1.0.3
 pandas==2.2.0
 pygame==2.5.2
+Pillow==9.5.0
+pandas
