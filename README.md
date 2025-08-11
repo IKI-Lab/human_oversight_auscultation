@@ -1,25 +1,45 @@
-# Struktur des Projektes
-## Das Wichtigste für den Experiment-Leiter/in:
-**./files/** - Alle Ausgabendateien werden hier gespeichert. Der Ordner wird von GIT nicht getrackt. D.h. die Ausgabendateien sind nur auf dem Rechner gespeichert.
+# When Human Oversight Fails in Medical AI
 
-**./stimuli/** - alle Videos oder Audios, die gezeigt werden sollen, werden hier gespeichert.
+This project is designed to conduct experiments for the paper **When Human Oversight Fails in Medical AI**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
 
-**./txt/** - Der Ordner enthält alle Instruktionen 
+## License
 
-**trials.csv** - die csv-Datei, die Fälle enthält. Z.B. Namen, IDs und Auskultationswerte im Fall der Auskultationsexperimenten.
+This project is licensed under a [CC BY 4.0 License](https://creativecommons.org/licenses/by/4.0/).  
+You are free to use, share, and modify the content, as long as you **attribute the authors**.
 
-**matrix.csv** - Zuordnungstabelle. Die Zeilen sind Probandennummer. Die Spaltennummer sind die Reihenfolge der IDs, die in trials.csv definiert sind. Z.B. die Zeile 17 und die Spalte 1 mit dem Wert 25 bedeutet, dass dem 17ten Proband wird den Fall 25 aus trials.csv als erstes angezeigt. 
+## Project Structure
+```bash
+The project is organized as follows:\
+├── main.py # Main entry point for the application\
+├── util # Helper functions\
+├──── ptext.py # pygame-text library for advanced formatting\
+├── gui # main GUI classes\
+├── instructions # Contains instructional screens for participants\
+├── stimuli\
+├──── video # Directory containing stimuli (audio, video, etc.)\
+├──── csv\
+├────── matrix.csv # Sequence matrix for trials\
+├────── trials.csv # Main trial data\
+├── requirements.txt # Python dependencies\
+└── README.md\
+```
+## Setup
 
-**namen.csv** - (optional)  fake names, die für Vignetten aus trials.csv generiert wurden.
+To set up and run the experiment, follow these steps:
 
-## Code
-**.gitignore** - alle Dateien, die von Git-Tracking ausgeschlossen wurden.
-
-**ptext.py** - eine Bibliothek, die die Arbeit mit den Texten in pygame leichter macht.
-Please see [README.md](https://github.com/cosmologicon/pygame-text) for explanation of options.
-
-**main.py** - hier definiert man den Durchlauf des Experimentes.
-
-**experimentGUI.py** - Hier werden anhand von `Tools.py` erstellten Screen-Templates mit Daten gefüllt. Z.B. `instruct()` ruft `Tools.screen_with_text()` auf und befüllt das mit dem Text aus der Textdatei in 'txt/instructions_intro'. 
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd auscultation_AI_noise_exp
+   ```
+2. **Install dependencies**: Ensure you have Python 3.13 installed. Then, install the required packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Install the module**
+  ```bash
+   pip install -e .
+  ```
+5. **Run `main.py` from `src` folder**
 
 **Tools.py** - hier werden funktionen, die Screen-Templates erzeugen. Z.B. `screen_with_image(image: str)` nimmt ein Pfad zu einem Bild und gibt ein Screen mit dem Bild darauf.
