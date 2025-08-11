@@ -30,7 +30,7 @@ To set up and run the experiment, follow these steps:
 1. **Clone the repository**:
    ```bash
    git clone <repository-url>
-   cd auscultation_AI_noise_exp
+   cd human_oversight_auscultation
    ```
 2. **Install dependencies**: Ensure you have Python 3.13 installed. Then, install the required packages:
    ```bash
