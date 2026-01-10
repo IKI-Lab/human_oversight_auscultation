@@ -1,6 +1,6 @@
-# When Human Oversight Fails in Medical AI
+# Medical AI and the Limits of Human Oversight
 
-This project is designed to conduct experiments for the paper **When Human Oversight Fails in Medical AI**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
+This project is designed to conduct experiments for the paper **Medical AI and the Limits of Human Oversight**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
 
 ## License
 
