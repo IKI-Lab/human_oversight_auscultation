@@ -1,6 +1,6 @@
-# Medical AI and the Limits of Human Oversight
+# Challenges for Human Oversight in Detecting Declining AI-Reliability in Medical Diagnostics
 
-This project is designed to conduct experiments for the paper **Medical AI and the Limits of Human Oversight**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
+This project is designed to conduct experiments for the paper **Challenges for Human Oversight in Detecting Declining AI-Reliability in Medical Diagnostics**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
 
 ## License
 
