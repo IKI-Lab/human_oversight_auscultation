@@ -1,6 +1,6 @@
-# Challenges for Human Oversight in Detecting Declining AI-Reliability in Medical Diagnostics
+# Challenges for Human Oversight in Detecting System Malfunctions in AI-Assisted Medical Diagnostics
 
-This project is designed to conduct experiments for the paper **Challenges for Human Oversight in Detecting Declining AI-Reliability in Medical Diagnostics**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
+This project is designed to conduct experiments for the paper **Challenges for Human Oversight in Detecting System Malfunctions in AI-Assisted Medical Diagnostics**. It uses Pygame for the graphical user interface (GUI) to guide participants through the experiment.
 
 ## License
 
